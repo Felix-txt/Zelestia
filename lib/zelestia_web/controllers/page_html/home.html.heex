@@ -1,11 +1,45 @@
+<!--
 <ul>
 <%= for {channel_id, _type} <- @channels do %>
   <li><a href={"/channels/#{channel_id}"}><%= channel_id %></a></li>
-<% end %>>
+<% end %>
 </ul>
+<meta name="csrf-token" content={get_csrf_token()} />
+-->
+<section>
+<div
+  data-live-svelte-component="Friends"
+  data-props={Jason.encode!(%{
+    csrf_token: Plug.CSRFProtection.get_csrf_token()
+  })}
+></div>
+</section>
+<script>
+    const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+
+    fetch('/friends/request', {
+    method: 'get',
+    credentials: 'include',
+    headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': token
+    },
+
+    }).then(response => response.json())
+    .then(data => console.log(data))
+
+</script>
 
 <style>
     a{
         color: white;
+    }
+
+    section{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: var(--theme-foreground);
     }
 </style>

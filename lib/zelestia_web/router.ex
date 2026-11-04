@@ -41,8 +41,11 @@ defmodule ZelestiaWeb.Router do
 
     get "/", PageController, :home
 
+    get "/friends", FriendController, :get_friends
+    get "/friends/request", FriendController, :get_requests
     post "/friends/request", FriendController, :new_request
     patch "/friends/request", FriendController, :accept_request
+    delete "/friends/request", FriendController, :deny_request
   end
 
   scope "/channels/:channel_id", ZelestiaWeb do
