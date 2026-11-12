@@ -21,6 +21,7 @@ if System.get_env("PHX_SERVER") do
 end
 
 env_file = Path.join(File.cwd!(), ".env")
+
 if File.exists?(env_file) do
   Dotenvy.source!(env_file)
 end

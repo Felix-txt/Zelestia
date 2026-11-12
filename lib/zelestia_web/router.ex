@@ -17,7 +17,6 @@ defmodule ZelestiaWeb.Router do
   # public
   scope "/", ZelestiaWeb do
     pipe_through :browser
-    live "/svelte_demo", SvelteDemoLive
 
     get "/account/login", AccountController, :load_login
     get "/account/create", AccountController, :load_create
@@ -89,6 +88,7 @@ defmodule ZelestiaWeb.Router do
       pipe_through :browser
 
       live_dashboard "/dashboard", metrics: ZelestiaWeb.Telemetry
+      live "/vue_demo", ZelestiaWeb.VueDemoLive
       forward "/mailbox", Plug.Swoosh.MailboxPreview
     end
   end

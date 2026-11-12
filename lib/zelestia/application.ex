@@ -9,14 +9,9 @@ defmodule Zelestia.Application do
   alias ZelestiaWeb.ChannelHandler
   @impl true
   def start(_type, _args) do
-    node_js_children =
-      if Application.get_env(:live_svelte, :ssr_module, nil) == LiveSvelte.SSR.NodeJS do
-        [{NodeJS.Supervisor, [path: LiveSvelte.SSR.NodeJS.server_path(), pool_size: 4]}]
-      else
-        []
-      end
+    
 
-    children = node_js_children ++ [
+    children = [
       ZelestiaWeb.Telemetry,
       Zelestia.Repo,
       {DNSCluster, query: Application.get_env(:zelestia, :dns_cluster_query) || :ignore},
@@ -33,6 +28,19 @@ defmodule Zelestia.Application do
     # See https://hexdocs.pm/elixir/Supervisor.html
     # for other strategies and supported options
     opts = [strategy: :one_for_one, name: Zelestia.Supervisor]
+
+    children =
+
+      children ++
+
+        if(Application.get_env(:live_vue, :ssr_module) == LiveVue.SSR.QuickBEAM,
+
+          do: [LiveVue.SSR.QuickBEAM],
+
+          else: []
+
+        )
+
 
     Supervisor.start_link(children, opts)
   end

@@ -1,7 +1,2 @@
-<div 
-  data-live-svelte-component="Login" 
-  data-props={Jason.encode!(%{
-    csrf_token: Plug.CSRFProtection.get_csrf_token()
-  })}
-></div>
 
+<.vue v-component="LoginPage" v-ssr={false} />

@@ -7,10 +7,11 @@
 # General application configuration
 import Config
 
-config :live_svelte, ssr: true
+config :live_vue, ssr: true, shared_props: []
+
 
 config :phoenix_vite, PhoenixVite.Npm,
-  assets: [args: [], cd: Path.expand("..", __DIR__)],
+  assets: [args: [], cd: __DIR__],
   vite: [
     args: ~w(exec -- vite),
     cd: Path.expand("../assets", __DIR__),

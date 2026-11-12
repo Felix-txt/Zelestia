@@ -2,7 +2,7 @@
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-:global(*){
+/* :global(*){
     --theme-background: #957AD0;
     --theme-middle-background: #BF9DDF;
     --theme-middle-foreground: #FFA5D8;
@@ -15,8 +15,8 @@
     margin: 0;
     background-color: var(--theme-background);
 }
-/* This file is for your main application CSS */
+
 
 #ChatRoom, #ChatRoom-target{
     height: 100%;
-}
+} */

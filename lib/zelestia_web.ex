@@ -16,7 +16,7 @@ defmodule ZelestiaWeb do
   below. Instead, define additional modules and import
   those modules here.
   """
-
+  # assets/ is served separately, by a dedicated Plug.Static plug
   # assets/ is served separately, by a dedicated Plug.Static plug
   def static_paths, do: ~w(fonts images favicon.ico robots.txt)
 
@@ -54,7 +54,6 @@ defmodule ZelestiaWeb do
       use Phoenix.LiveView
       import ZelestiaWeb.MessageHandler, only: [add_new_message: 3]
 
-
       unquote(html_helpers())
     end
   end
@@ -85,8 +84,19 @@ defmodule ZelestiaWeb do
       # Translation
       use Gettext, backend: ZelestiaWeb.Gettext
 
+      # Add support for Vue components
+      import LiveVue
+
+      # Generate component for each vue file, so you can use <.ComponentName> syntax
+      # instead of <.vue v-component="ComponentName">
+      use LiveVue.Components, vue_root: ["./assets/vue", "./lib/zelestia_web"]
+
+      # Override ~H sigil to inject shared props into <.vue> tags
+      # Configure shared props in config :live_vue, :shared_props
+      import Phoenix.Component, except: [sigil_H: 2]
+      import LiveVue.SharedPropsView, only: [sigil_H: 2]
+
       # HTML escaping functionality
-      import LiveSvelte
 
       import Phoenix.HTML
       # Core UI components

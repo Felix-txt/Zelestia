@@ -1,6 +1,7 @@
 defmodule ZelestiaWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :zelestia
   import PhoenixVite.Plug
+  import PhoenixVite.Plug
 
   # The session will be stored in the cookie and signed,
   # this means its contents can be read but not tampered with.
@@ -17,6 +18,14 @@ defmodule ZelestiaWeb.Endpoint do
     longpoll: [connect_info: [session: @session_options]]
 
   plug :favicon, dev_server: {PhoenixVite.Components, :has_vite_watcher?, [__MODULE__]}
+  plug :favicon, dev_server: {PhoenixVite.Components, :has_vite_watcher?, [__MODULE__]}
+
+  plug Plug.Static,
+    at: "/",
+    from: :zelestia,
+    gzip: not code_reloading?,
+    only: ["assets"],
+    cache_control_for_etags: "public, max-age=31536000, immutable"
 
   plug Plug.Static,
     at: "/",

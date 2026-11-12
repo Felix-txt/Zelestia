@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
-import { svelte } from "@sveltejs/vite-plugin-svelte"
-import liveSveltePlugin from "live_svelte/vitePlugin"
-import tailwindcss from "@tailwindcss/vite";
+import vue from "@vitejs/plugin-vue";
+import liveVuePlugin from "live_vue/vitePlugin";
+import vuetify from "vite-plugin-vuetify" 
 
 export default defineConfig({
   server: {
@@ -9,18 +9,21 @@ export default defineConfig({
     strictPort: true,
     cors: true,
     host: '0.0.0.0',
-    allowedHosts: true,
-    transformer: 'esbuild',
+    allowedHosts: true
   },
   optimizeDeps: {
     // https://vitejs.dev/guide/dep-pre-bundling#monorepos-and-linked-dependencies
-    include: ["live_svelte", "phoenix", "phoenix_html", "phoenix_live_view"],
+    include: ["live_vue", "phoenix", "phoenix_html", "phoenix_live_view"],
   },
-  ssr: { noExternal: process.env.NODE_ENV === "production" ? true : undefined },
+  ssr: {
+      noExternal: process.env.NODE_ENV === "production" ? true : ["vuetify"],
+      resolve: { conditions: ["import", "module", "browser", "default"] },
+    },
     build: {
-    manifest: true,
+    manifest: false,
+    ssrManifest: false,
     rollupOptions: {
-      input: ["js/app.js", "css/app.css"],
+      input: ["js/app.js"],
     },
     outDir: "../priv/static",
     emptyOutDir: true,
@@ -34,8 +37,8 @@ export default defineConfig({
     },
   },
   plugins: [
-    tailwindcss(),
-    svelte({ compilerOptions: { css: "injected" } }),
-    liveSveltePlugin({ entrypoint: "./js/server.js" }),
+    vue(),
+    vuetify({ autoImport: true }),
+    liveVuePlugin()
   ]
 });

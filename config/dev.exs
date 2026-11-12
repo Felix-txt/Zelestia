@@ -1,5 +1,5 @@
 import Config
-config :live_svelte, ssr_module: LiveSvelte.SSR.ViteJS, vite_host: "http://localhost:5173"
+config :live_vue, vite_host: "http://localhost:5173", ssr_module: LiveVue.SSR.ViteJS
 
 # Configure your database
 config :zelestia, Zelestia.Repo,

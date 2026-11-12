@@ -1,3 +1,5 @@
-import { getRender } from "live_svelte"
-import Components from "virtual:live-svelte-components"
-export const render = getRender(Components)
+import components from "../vue"
+import manifest from "live_vue/ssrManifest"
+import { getRender } from "live_vue/server"
+
+export const render = getRender(components, manifest)

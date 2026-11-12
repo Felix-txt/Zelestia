@@ -40,7 +40,8 @@ defmodule Zelestia.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:live_svelte, "~> 0.18"},
+      {:quickbeam, "~> 0.8"},
+      {:live_vue, "~> 1.0"},
       {:dotenvy, "~> 1.1"},
       {:igniter, "~> 0.6", only: [:dev, :test]},
       {:phoenix, "~> 1.8.1"},
@@ -86,8 +87,8 @@ defmodule Zelestia.MixProject do
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["phoenix_vite.npm assets install"],
       "assets.build": [
-        "phoenix_vite.npm vite build --manifest --emptyOutDir true",
-        "phoenix_vite.npm vite build --ssrManifest --emptyOutDir false --ssr js/server.js --outDir ../priv/svelte"
+        "phoenix_vite.npm vite build --manifest --ssrManifest --emptyOutDir true",
+        "phoenix_vite.npm vite build --emptyOutDir false --ssr js/server.js --outDir ../priv/static"
       ],
       "assets.deploy": [
         "assets.build"

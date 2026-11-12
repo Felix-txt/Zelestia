@@ -1,4 +1,5 @@
 import Config
+config :live_vue, ssr_module: LiveVue.SSR.QuickBEAM, ssr: true
 config :live_svelte, ssr_module: LiveSvelte.SSR.NodeJS, ssr: true
 
 # Note we also include the path to a cache manifest

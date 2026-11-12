@@ -4,8 +4,11 @@ defmodule ZelestiaWeb.Chat do
   @event_new_message "new_message"
 
   def render(assigns) do
+    # ~H"""
+    # <LiveSvelte.svelte name="ChatRoom" props={%{messages: @messages}} style="height=100%"/>
+    # """
     ~H"""
-    <LiveSvelte.svelte name="ChatRoom" props={%{messages: @messages}} style="height=100%"/>
+    
     """
   end
 
