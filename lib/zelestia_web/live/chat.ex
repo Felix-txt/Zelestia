@@ -2,6 +2,7 @@ defmodule ZelestiaWeb.Chat do
   use ZelestiaWeb, :live_view
 
   @event_new_message "new_message"
+  @page_size 25
 
   def render(assigns) do
     # ~H"""
@@ -18,6 +19,13 @@ defmodule ZelestiaWeb.Chat do
 
     ZelestiaWeb.Endpoint.subscribe(channel_id)
 
+    messages = load_messages(channel_id, 0, @page_size)
+
+    {:ok, assign(socket, messages: messages, channel_id: channel_id, user_id: session["user_id"])}
+  end
+
+  # Loads `limit` messages newest-first starting at `offset`, returned oldest-first.
+  defp load_messages(channel_id, offset, limit) do
     match_patern =
       [
         {
@@ -27,12 +35,9 @@ defmodule ZelestiaWeb.Chat do
         }
       ]
 
-    messages =
-      :ets.select_reverse(:messages, match_patern)
-      |> format([])
-
-
-    {:ok, assign(socket, messages: messages, channel_id: channel_id, user_id: session["user_id"])}
+    :ets.select_reverse(:messages, match_patern)
+    |> Enum.slice(offset, limit)
+    |> format([])
   end
 
   defp format([], acc), do: acc
@@ -40,6 +45,17 @@ defmodule ZelestiaWeb.Chat do
     {id, _channel_id, user_id, body} = head
     [{_id, name, _password}] = :ets.lookup(:users, user_id)
     format(tail, [%{id: id, name: name, body: body} | acc])
+  end
+
+  # Called by the client when the user scrolls to the top: prepends the
+  # previous page of older messages and replies with whether more remain.
+  def handle_event("load_older", _params, socket) do
+    %{channel_id: channel_id, messages: current} = socket.assigns
+
+    older = load_messages(channel_id, length(current), @page_size)
+
+    {:reply, %{has_more: older != []},
+     assign(socket, messages: older ++ current)}
   end
 
   def handle_event("send_message", event, socket) do
