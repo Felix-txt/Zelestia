@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@mdi/font": "^7.4.47",
     "@vueuse/core": "^14.0.0",
     "live_vue": "file:./deps/live_vue",
     "phoenix": "file:./deps/phoenix",
@@ -11,6 +10,7 @@
     "vuetify": "^4.3.3"
   },
   "devDependencies": {
+    "@mdi/font": "^7.4.47",
     "@tailwindcss/vite": "^4.2.0",
     "@vitejs/plugin-vue": "^6.0.0",
     "daisyui": "^5.0.0",

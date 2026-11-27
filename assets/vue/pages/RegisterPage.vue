@@ -1,6 +1,6 @@
 <template>
    <v-sheet
-    class="bg-blue h-screen d-flex justify-center align-center"
+    class="h-screen d-flex justify-center align-center"
   >
     <v-card class="mx-auto px-6 pb-6" pt-8 max-width="400" width="400"
     title="Register Account">
@@ -13,9 +13,8 @@
           v-model="username"
           variant="outlined"
           class="mb-2"
-        >
+        />
 
-        </v-text-field>
         <v-text-field 
           name="password"
           label="Password"
@@ -24,13 +23,21 @@
           v-model="password"
           type="password"
           variant="outlined"
-          class="mb-2"> 
+          class="mb-2"
+        /> 
 
-        </v-text-field>
-        <input type="hidden" name="_csrf_token" :value="csrfToken ?? ''" />
-        <v-btn type="submit" block color="green">
-          Register
-        </v-btn>
+        <input 
+          type="hidden" 
+          name="_csrf_token" 
+          :value="csrfToken ?? ''" 
+        />
+
+        <v-btn 
+          type="submit" 
+          block 
+          color="green"
+          text="Register"
+        />
       </v-form>
     </v-card>
   </v-sheet>
@@ -38,28 +45,13 @@
 
 <script setup lang="ts">
   import { onMounted, ref } from 'vue';
-
-  type ValidationRule = (value: string | undefined | null) => boolean | string
+  import { nameRules, passwordRule } from '../models/validation';
 
   const csrfToken = ref<string | null | undefined>(null)
 
   const username = ref('')
   const password = ref('')
   const valid = ref(false)
-
-  const nameRules: ValidationRule[] = [
-    (name) => {
-      if(name) return true;
-      return "Required"
-    }
-  ]
-
-  const passwordRule: ValidationRule[] = [
-    (name) => {
-      if(name) return true;
-      return "Required"
-    }
-  ]
 
   onMounted(load)
 

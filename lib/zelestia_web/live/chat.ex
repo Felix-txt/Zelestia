@@ -8,7 +8,7 @@ defmodule ZelestiaWeb.Chat do
     # <LiveSvelte.svelte name="ChatRoom" props={%{messages: @messages}} style="height=100%"/>
     # """
     ~H"""
-    
+      <.vue v-component="ChatPage" v-ssr={false} messages={@messages} />
     """
   end
 
@@ -48,6 +48,7 @@ defmodule ZelestiaWeb.Chat do
     user_id = socket.assigns.user_id
 
     message_body = MDEx.to_html!(event["body"])
+    #message_body = event["body"]
 
     message_id = add_new_message(channel_id, user_id, message_body)
 

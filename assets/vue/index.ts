@@ -2,8 +2,15 @@ import { h, type Component } from "vue"
 import { createLiveVue, findComponent, type LiveHook, type ComponentMap } from "live_vue"
 import { createVuetify } from "vuetify/lib/entry-bundler"
 import { createPinia } from "pinia"
+import '@mdi/font/css/materialdesignicons.css';
 
-const vuetify = createVuetify({ ssr: true, icons: { defaultSet: "mdi" } })
+
+const vuetify = createVuetify({
+  ssr: true, 
+  icons: { 
+    defaultSet: "mdi" 
+  } 
+})
 const pinia = createPinia()
 
 // needed to make $live available in the Vue component
