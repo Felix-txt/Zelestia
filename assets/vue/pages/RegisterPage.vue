@@ -39,6 +39,9 @@
           text="Register"
         />
       </v-form>
+      <v-card-actions>
+        Already have an account? <a href="/account/login">Login</a>
+      </v-card-actions>
     </v-card>
   </v-sheet>
 </template>
